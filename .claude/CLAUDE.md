@@ -405,6 +405,18 @@ their approval before merging.
   name. **Unchanged:** the web address apklaw.in, the email
   info@apklaw.in, the Notice, the articles, the paper and shading, the pale
   gold, and the print footer "· apklaw.in".
+- **Clean-up so the old and new can't clash**, in the same pull request:
+  - remove everything the old identity used: the Playfair font files and
+    `@font-face` rules, the tree image and tree favicons, old share cards
+    (all redrawn), and any CSS that only styled the tree or Playfair;
+  - rewrite the design rules above (fonts, name block, footer, printing,
+    article skeleton and footer line) so they describe the new identity
+    only, with no mention of the tree, Playfair or "APK Law";
+  - add a check to `check_site.py` that fails if "APK Law", "Playfair" or
+    `logo.png` appears anywhere in the site, so the old identity can't
+    creep back in;
+  - finally delete this "Planned identity change" section and the
+    `.github/next-identity/` folder, since the plan is then done.
 
 ## Working from any Claude Code session
 
