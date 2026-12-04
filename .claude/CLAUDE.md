@@ -382,9 +382,11 @@ their approval before merging.
   dark ink (#2b2b2b). Replace the tree favicons.
 - **Share cards:** redraw with the new name block (raise `CARD_VERSION`).
 - **Printed letterhead:** the same name block, no tree.
-- **Still to ask the owner when building:** the home page tab title (e.g.
-  "Anirudh Prasanna Kumar | Advocate"), the archive back link ("← Home" was
-  mocked), and the RSS feed title. Also confirm whether "APK Law" in the
+- **Browser-tab titles** (decided by the owner): home page "APK |
+  Bengaluru"; archive "Notes and Reflections | APK"; 404 page "Page Not
+  Found | APK"; articles keep the article title alone.
+- **Still to ask the owner when building:** the archive back link ("← Home"
+  was mocked) and the RSS feed title. Also confirm whether "APK Law" in the
   schema.org data and `og:site_name` becomes "APK" or the owner's name.
 
 ## Working from any Claude Code session
