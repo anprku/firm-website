@@ -8,4 +8,4 @@ specification is in `.claude/CLAUDE.md` under "Planned identity change".
 - `favicon-a.svg`: the browser-tab icon, a Garamond "A" in a thin ring, bronze
   (#947037) in light mode and the site's muted gold (#c8a46b) in dark mode.
 
-This folder starts with a dot-folder, so GitHub Pages does not publish it.
+This folder sits inside `.github`, which GitHub Pages does not publish.

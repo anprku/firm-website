@@ -401,16 +401,13 @@ their approval before merging.
     `update_site.py` and in the feed link on every page.
   After the change, no "APK Law" should remain anywhere in the site, except
   in this file's history notes.
-- **Tidy-up with the change:** delete `assets/logo.png` (the tree); the
-  schema.org `logo` on the home page points to the new "A" icon; the share
-  image's description (`og:image:alt`) on the home page becomes the owner's
-  name. **Unchanged:** the web address apklaw.in, the email
-  info@apklaw.in, the Notice, the articles, the paper and shading, the pale
-  gold, and the print footer "· apklaw.in".
-- **Clean-up so the old and new can't clash**, in the same pull request:
-  - remove everything the old identity used: the Playfair font files and
-    `@font-face` rules, the tree image and tree favicons, old share cards
-    (all redrawn), and any CSS that only styled the tree or Playfair;
+- **Clean-up, in the same pull request, so the old and new can't clash:**
+  - remove everything the old identity used: the tree image
+    (`assets/logo.png`) and tree favicons, the Playfair font files and
+    `@font-face` rules, the old share cards (all redrawn), and any CSS that
+    only styled the tree or Playfair;
+  - point the home page's schema.org `logo` to the new icon, and make the
+    home page's share-image description (`og:image:alt`) the owner's name;
   - rewrite the design rules above (fonts, name block, footer, printing,
     article skeleton and footer line) so they describe the new identity
     only, with no mention of the tree, Playfair or "APK Law";
@@ -419,6 +416,9 @@ their approval before merging.
     creep back in;
   - finally delete this "Planned identity change" section and the
     `.github/next-identity/` folder, since the plan is then done.
+- **Unchanged:** the web address apklaw.in, the email info@apklaw.in, the
+  Notice, the articles' text, the paper and shading, the pale gold, and the
+  print footer "· apklaw.in".
 
 ## Working from any Claude Code session
 
