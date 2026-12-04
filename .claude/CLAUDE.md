@@ -375,11 +375,13 @@ their approval before merging.
   (it doesn't).
 - **Footer:** "© YEAR APK" on every page; update the footer rule,
   `update_footer_year()` and `check_site.py`'s footer check to match.
-- **Browser-tab icon:** `.github/next-identity/favicon-a.svg`, an adaptive
-  Garamond "A" (bronze #947037 in light mode, muted gold #c8a46b in dark),
-  linked as `<link rel="icon" type="image/svg+xml">`. For Safari and phone
-  home screens, generate PNG/ICO fallbacks of the same "A" in muted gold on
-  dark ink (#2b2b2b). Replace the tree favicons.
+- **Browser-tab icon:** `.github/next-identity/favicon-a.svg`, a Garamond
+  "A" inside a thin ring (the owner chose the thin ring, with the "A" at 44%
+  of the icon's height), adaptive: bronze #947037 in light mode, muted gold
+  #c8a46b in dark. Link it as `<link rel="icon" type="image/svg+xml">`. For
+  Safari and phone home screens, generate PNG/ICO fallbacks of the same
+  ring and "A" in muted gold on dark ink (#2b2b2b). Replace the tree
+  favicons.
 - **Share cards:** redraw with the new name block (raise `CARD_VERSION`).
 - **Printed letterhead:** the same name block, no tree.
 - **Browser-tab titles** (decided by the owner): home page "APK |
