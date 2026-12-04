@@ -385,9 +385,20 @@ their approval before merging.
 - **Browser-tab titles** (decided by the owner): home page "APK |
   Bengaluru"; archive "Notes and Reflections | APK"; 404 page "Page Not
   Found | APK"; articles keep the article title alone.
-- **Still to ask the owner when building:** the archive back link ("← Home"
-  was mocked) and the RSS feed title. Also confirm whether "APK Law" in the
-  schema.org data and `og:site_name` becomes "APK" or the owner's name.
+- **Everywhere else "APK Law" appears** (decided by the owner):
+  - archive back link: "← Home";
+  - home page link-preview title (`og:title`): "APK | Bengaluru"; archive:
+    "Notes and Reflections | APK";
+  - home and archive descriptions (`description`, `og:description`,
+    `og:image:alt`): "APK Law, Advocates, Bengaluru" becomes "APK,
+    Bengaluru", the rest of the wording unchanged;
+  - site name in link previews (`og:site_name`): "APK", on every page;
+  - schema.org data on every page and in `update_site.py`: author is the
+    owner as a Person, "Anirudh Prasanna Kumar"; publisher is "APK";
+  - RSS feed title: "APK: Notes and Reflections", in `feed.xml`, in
+    `update_site.py` and in the feed link on every page.
+  After the change, no "APK Law" should remain anywhere in the site, except
+  in this file's history notes.
 
 ## Working from any Claude Code session
 
