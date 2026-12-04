@@ -399,6 +399,12 @@ their approval before merging.
     `update_site.py` and in the feed link on every page.
   After the change, no "APK Law" should remain anywhere in the site, except
   in this file's history notes.
+- **Tidy-up with the change:** delete `assets/logo.png` (the tree); the
+  schema.org `logo` on the home page points to the new "A" icon; the share
+  image's description (`og:image:alt`) on the home page becomes the owner's
+  name. **Unchanged:** the web address apklaw.in, the email
+  info@apklaw.in, the Notice, the articles, the paper and shading, the pale
+  gold, and the print footer "· apklaw.in".
 
 ## Working from any Claude Code session
 
