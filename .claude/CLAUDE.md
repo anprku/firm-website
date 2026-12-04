@@ -151,6 +151,8 @@ Formatting conventions, as used in the existing articles:
   else in the author's punctuation.
 - The footer reads "© YEAR APK Law, Advocates" with the same year as the other
   pages. The automatic jobs keep the year current on every page.
+- The browser-tab `<title>` is the article title exactly, with nothing added
+  (no "- APK Law").
 
 See `articles/director-liability-labour-codes-india.html` for an article with
 footnotes and tables.
@@ -261,9 +263,9 @@ not installed, follow the README's one-time setup; don't skip the check.
   very slightly darker towards the edges of the window (`body::before` in
   `css/styles.css`), on every page. The shading lies over the whole page,
   multiplied in, so anything with its own paper background (such as the
-  archive's sticky filter bar) is shaded the same as the page around it. The owner chose this over a gold border
-  and a faint tree watermark; don't add borders, watermarks, photographs or
-  patterns.
+  archive's sticky filter bar) is shaded the same as the page around it.
+  The owner chose this over a gold border and a faint tree watermark; don't
+  add borders, watermarks, photographs or patterns.
 - **Pale gold `#c8a46b` is the site's accent**, for the thin rules, borders,
   and the colour links turn on hover. The owner chose it deliberately ("it
   doesn't shine, but it has value"); don't replace it with a deeper gold.
@@ -273,10 +275,9 @@ not installed, follow the README's one-time setup; don't skip the check.
   automatic jobs keep the year current.
 - **Printing.** An article prints (or saves as PDF) on white A4 with the name
   block at the top (tree, "APK Law, Advocates", gold rule, "Bengaluru"),
-  drawn in the same proportions as on screen: the tree close above the name
-  and a short gold rule that fades at both ends,
-  black text, tables that don't split a row across pages, and a footer
-  ending "· apklaw.in". The paper, shading, back link and Earlier/Later
+  drawn in the same proportions as on screen (the tree close above the name
+  and a short gold rule that fades at both ends); black text; tables that
+  don't split a row across pages; and a footer ending "· apklaw.in". The paper, shading, back link and Earlier/Later
   links don't print. This lives in the `@media print` section of
   `css/styles.css`; keep its name block in step with the name block rule
   below.

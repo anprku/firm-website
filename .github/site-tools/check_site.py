@@ -12,7 +12,7 @@ in an article (the owner wants curly ones).
 
 Exit code 0 means no problems; 1 means at least one problem was found.
 "Notes" are things for the owner to decide (such as wording) and do not fail.
-For how pages actually look in a browser, run check_pages.mjs as well.
+For how pages actually look in a browser, run check_pages.js as well.
 """
 
 import glob
