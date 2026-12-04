@@ -342,6 +342,51 @@ not installed, follow the README's one-time setup; don't skip the check.
     if its wording changes; if the owner does ask, update the fingerprint it
     prints.
 
+## Planned identity change (agreed, not yet live)
+
+The owner approved this design in December 2026 after mock-ups, to go live
+when they move to full-time practice. **Don't build it until the owner says
+"go ahead".** When they do, it replaces the design rules above that it
+contradicts, and the rules above should then be updated to match. Make it in
+one pull request, run both checks, show the owner previews, and wait for
+their approval before merging.
+
+- **One typeface throughout: EB Garamond.** Playfair Display is dropped
+  everywhere (home headings, article titles and headings, table captions,
+  404 page, share cards, print); remove its font files and `@font-face`
+  rules. Add EB Garamond SemiBold (600) and Bold (700), latin and
+  latin-ext, from the same free family (SIL Open Font License), served from
+  `assets/fonts/` like the existing Garamond, and make sure `update_site.py`
+  has a Garamond Bold font for the cards. No third-party fonts; the owner
+  considered Perpetua and chose Garamond so that everyone sees the same and
+  no licence is needed.
+- **Name block (home, 404, share cards, print):** no tree logo. "Anirudh
+  Prasanna Kumar" in Garamond Bold (letter-spacing about 0.06em), the short
+  gold rule, then "Advocate" in Garamond regular (grey, letter-spacing about
+  0.08em) in place of "Bengaluru". Add a little space above the name where
+  the tree was, and trim it on short windows so the home page still fits at
+  every size `check_pages.js` tests.
+- **Headings:** the four home page headings (Notice, Notes and Reflections,
+  The Practice) and "The Writings" button in Garamond regular; article
+  titles and section headings in Garamond SemiBold.
+- **The Practice text:** replace with the owner's text in
+  `.github/next-identity/practice-text.txt`, word for word (curly quotes
+  rule applies). Update the Notice fingerprint only if the Notice changes
+  (it doesn't).
+- **Footer:** "© YEAR APK" on every page; update the footer rule,
+  `update_footer_year()` and `check_site.py`'s footer check to match.
+- **Browser-tab icon:** `.github/next-identity/favicon-a.svg`, an adaptive
+  Garamond "A" (bronze #947037 in light mode, muted gold #c8a46b in dark),
+  linked as `<link rel="icon" type="image/svg+xml">`. For Safari and phone
+  home screens, generate PNG/ICO fallbacks of the same "A" in muted gold on
+  dark ink (#2b2b2b). Replace the tree favicons.
+- **Share cards:** redraw with the new name block (raise `CARD_VERSION`).
+- **Printed letterhead:** the same name block, no tree.
+- **Still to ask the owner when building:** the home page tab title (e.g.
+  "Anirudh Prasanna Kumar | Advocate"), the archive back link ("← Home" was
+  mocked), and the RSS feed title. Also confirm whether "APK Law" in the
+  schema.org data and `og:site_name` becomes "APK" or the owner's name.
+
 ## Working from any Claude Code session
 
 The site is plain files on GitHub, and the automatic job runs on GitHub, so it
