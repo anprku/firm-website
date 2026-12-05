@@ -403,8 +403,8 @@ their approval before merging.
   in this file's history notes.
 - **Clean-up, in the same pull request, so the old and new can't clash:**
   - remove everything the old identity used: the tree image
-    (`assets/logo.png`) and tree favicons, the paper-grain image, the Playfair font files and
-    `@font-face` rules, the old share cards (all redrawn), and any CSS that
+    (`assets/logo.png`) and tree favicons, the paper-grain image, the
+    Playfair font files and `@font-face` rules, the old share cards (all redrawn), and any CSS that
     only styled the tree or Playfair;
   - point the home page's schema.org `logo` to the new icon, and make the
     home page's share-image description (`og:image:alt`) the owner's name;
@@ -417,9 +417,9 @@ their approval before merging.
   - finally delete this "Planned identity change" section and the
     `.github/next-identity/` folder, since the plan is then done.
 - **Background:** no paper grain. A plain warm cream, `#f6f1e7`, on every
-  page, keeping the soft edge shading but lighter than now (the owner asked
-  for less): `radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 55%,
-  rgba(110, 85, 50, 0.10) 100%)` in `body::before`, still multiplied over
+  page, keeping the soft edge shading but much lighter than now (the owner
+  chose 6%): `radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 60%,
+  rgba(110, 85, 50, 0.06) 100%)` in `body::before`, still multiplied over
   the whole page so the archive's sticky filter bar matches (give the bar
   the same plain cream instead of the grain image). Delete
   `assets/paper-grain.jpg`, and draw the share cards on the same cream
