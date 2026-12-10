@@ -241,6 +241,12 @@ def update_article(path):
             at = s.find("</head>")
         s = s[:at] + block + s[at:]
 
+    # The owner keeps the site out of search results for now: every page
+    # carries a noindex instruction, placed after the viewport line.
+    if 'name="robots"' not in s:
+        s = re.sub(r'(<meta name="viewport"[^>]*>)',
+                   r'\1\n<meta name="robots" content="noindex">', s, count=1)
+
     # Fonts are served from this site; drop any Google Fonts link pasted in.
     s = re.sub(r'\n?<link[^>]*fonts\.(googleapis|gstatic)\.com[^>]*>\n', "\n", s)
 

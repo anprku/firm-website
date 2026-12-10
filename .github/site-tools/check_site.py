@@ -8,7 +8,8 @@ archive list, the sitemap or the feed, a broken link (including links to
 a place within a page), a missing share card or tag, a
 stylesheet version out of step, anything loaded from another website, or a
 change to the wording of the home page Notice, or straight quotation marks
-in an article (the owner wants curly ones).
+in an article (the owner wants curly ones), or a page without the
+noindex instruction that keeps the site out of search results.
 
 Exit code 0 means no problems; 1 means at least one problem was found.
 "Notes" are things for the owner to decide (such as wording) and do not fail.
@@ -224,6 +225,21 @@ def check_links():
         problem("css/styles.css: refers to another website")
 
 
+def check_noindex():
+    """The owner keeps the site out of search results until they say otherwise."""
+    for page in sorted(glob.glob("*.html") + glob.glob("articles/*.html")):
+        if not re.search(r'<meta name="robots" content="noindex">', read(page)):
+            problem(f"{page}: missing <meta name=\"robots\" content=\"noindex\"> "
+                    "(the site is kept out of search results)")
+    robots = read("robots.txt")
+    if re.search(r"^\s*Disallow:\s*/\s*$", robots, re.M | re.I):
+        problem("robots.txt: blocks crawling, so search engines cannot see the "
+                "noindex instruction; keep 'Allow: /'")
+    if re.search(r"^\s*Sitemap:", robots, re.M | re.I):
+        problem("robots.txt: lists the sitemap; leave it out while the site is "
+                "kept out of search results")
+
+
 def check_footer():
     from datetime import datetime, timedelta, timezone
     current = datetime.now(timezone(timedelta(hours=5, minutes=30))).year
@@ -248,6 +264,7 @@ def main():
     check_notice()
     check_articles()
     check_links()
+    check_noindex()
     check_footer()
     if notes:
         print(f"{len(notes)} note(s) for the owner (not errors):")

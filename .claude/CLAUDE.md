@@ -13,6 +13,16 @@ language and avoid jargon.
 - **No third parties.** Fonts are served from `assets/fonts/`. Never add Google
   Fonts, CDNs or external scripts. The Notice tells visitors the site contacts
   no one but the host.
+- **Hidden from search engines (owner's choice, December 2026).** The owner
+  wants the site reachable by its address and by links they send, but not
+  found by searching their name. Every page carries
+  `<meta name="robots" content="noindex">` after the viewport line;
+  `update_site.py` adds it to new articles and `check_site.py` fails if a
+  page lacks it. `robots.txt` must keep `Allow: /` (blocking crawling would
+  stop search engines seeing the noindex) and must not list the sitemap.
+  Keep this until the owner says they want the site to appear in search
+  again; then remove the tag from every page, from `update_site.py` and the
+  skeleton below, drop the check, and restore the `Sitemap:` line.
 - **The author's words are final.** When turning text into a page, never
   reword, correct, summarise or "improve" the author's writing, citations or
   punctuation. If something looks like a typo, point it out and ask; do not
@@ -54,6 +64,7 @@ Use this skeleton. Copy the stylesheet version (`?v=N`) from `index.html`.
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
 
 <title>TITLE</title>
 
