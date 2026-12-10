@@ -325,10 +325,13 @@ not installed, follow the README's one-time setup; don't skip the check.
   it; it makes every card again, the default card included.
 - **The browser-tab icon** is a Garamond "A" inside a thin ring, the "A" at
   44% of the icon's height (`assets/icon.svg`), bronze `#947037` in light
-  mode and muted gold `#c8a46b` in dark mode. For Safari, older browsers and
-  phone home screens there are PNG and ICO copies of the same ring and "A" in
-  muted gold on dark ink `#2b2b2b` (`assets/icon-*.png`, `apple-icon-180.png`,
-  `icon.ico`). If the icon changes, redraw all of these together.
+  mode and muted gold `#c8a46b` in dark mode, with no background. For Safari
+  and older browsers there are bronze copies on a clear background
+  (`icon-16.png`, `icon-32.png`, `icon.ico`), and for phone home screens
+  bronze on the site's cream `#f6f1e7` (`apple-icon-180.png`, `icon-192.png`,
+  `icon-512.png`), since phones fill a clear background with black. The owner
+  chose bronze over a dark background. If the icon changes, redraw all of
+  these together.
 - **Names and titles** (decided by the owner): browser tabs read "APK |
   Bengaluru" (home), "Notes and Reflections | APK" (archive) and "Page Not
   Found | APK" (404); articles show their title alone. Link previews use the
