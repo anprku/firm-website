@@ -32,7 +32,7 @@ from PIL import Image, ImageDraw, ImageFont
 SITE = "https://apklaw.in"
 NAV_VERSION = 2
 # Raise by one after changing make_card, so every share card is made again.
-CARD_VERSION = 3
+CARD_VERSION = 4
 CARD_STAMP = "assets/share/.card-version"
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, "fonts")
@@ -48,7 +48,7 @@ W, H = 1200, 630
 INK = (43, 43, 43)
 GOLD = (200, 164, 107)
 MUTED = (110, 104, 96)
-PAPER = (244, 242, 236)
+PAPER = (246, 241, 231)  # the site's warm cream, #f6f1e7
 
 
 def font(name, size):
@@ -56,13 +56,7 @@ def font(name, size):
 
 
 def paper():
-    bg = Image.new("RGB", (W, H), PAPER)
-    grain = Image.open("assets/paper-grain.jpg").convert("RGB")
-    scale = W * 1.05 / grain.width
-    grain = grain.resize((int(grain.width * scale), int(grain.height * scale)))
-    for y in range(0, H, grain.height):
-        bg.paste(grain, (0, y))
-    return bg
+    return Image.new("RGB", (W, H), PAPER)
 
 
 def gold_rule(d, cx, y, w=90):
@@ -86,22 +80,18 @@ def wrap(d, text, f, max_w):
 
 
 def make_card(title, subtitle, out):
-    """The name block as on the home page (logo, firm name, gold rule,
-    "Bengaluru"), then the title and subtitle, as one centred block."""
+    """The name block as on the home page (the name in Garamond Bold, the
+    gold rule, "Advocate"), then the title and subtitle, as one centred
+    block on the site's cream."""
     im = paper()
     d = ImageDraw.Draw(im)
 
-    logo = Image.open("assets/logo.png").convert("RGBA")
-    logo = logo.crop(logo.getchannel("A").point(lambda a: 255 if a > 40 else 0).getbbox())
-    lw = 82
-    logo = logo.resize((lw, int(logo.height * lw / logo.width)), Image.LANCZOS)
-
-    f_name = font("PlayfairDisplay-Bold.ttf", 28)
+    f_name = font("EBGaramond-Bold.ttf", 36)
     f_sub = font("EBGaramond-Regular.ttf", 26)
-    f_place = font("EBGaramond-Regular.ttf", 24)
+    f_place = font("EBGaramond-Regular.ttf", 26)
     size = 50
     while True:
-        f_title = font("PlayfairDisplay-Regular.ttf", size)
+        f_title = font("EBGaramond-Regular.ttf", size + 4)
         lines = wrap(d, title, f_title, W - 220)
         if len(lines) <= 3 or size <= 36:
             break
@@ -115,30 +105,29 @@ def make_card(title, subtitle, out):
         b = box(f)
         return b[3] - b[1]
 
-    gap_logo, gap_rule, gap_place, gap_title, gap_sub = 38, 18, 14, 42, 40
+    gap_rule, gap_place, gap_title, gap_sub = 20, 16, 56, 40
     name_h = height(f_name)
     place_h = height(f_place)
     title_h = line_h * (len(lines) - 1) + height(f_title)
     sub_h = height(f_sub) if subtitle else 0
-    total = (logo.height + gap_logo + name_h + gap_rule + 1 + gap_place + place_h
+    total = (name_h + gap_rule + 1 + gap_place + place_h
              + gap_title + title_h + (gap_sub + sub_h if subtitle else 0))
     y = (H - total) // 2
 
-    im.paste(logo, ((W - lw) // 2, y), logo)
-    y += logo.height + gap_logo
+    def spaced(text, f, spacing, fill):
+        width = sum(d.textlength(c, font=f) for c in text) + spacing * (len(text) - 1)
+        x = (W - width) / 2
+        for c in text:
+            d.text((x, y - box(f)[1]), c, font=f, fill=fill, anchor="ls")
+            x += d.textlength(c, font=f) + spacing
 
-    name, spacing = "APK Law, Advocates", 3
-    width = sum(d.textlength(c, font=f_name) for c in name) + spacing * (len(name) - 1)
-    x = (W - width) / 2
-    for c in name:
-        d.text((x, y - box(f_name)[1]), c, font=f_name, fill=INK, anchor="ls")
-        x += d.textlength(c, font=f_name) + spacing
+    spaced("Anirudh Prasanna Kumar", f_name, 2, INK)
     y += name_h + gap_rule
 
     gold_rule(d, W // 2, y)
     y += 1 + gap_place
 
-    d.text((W / 2, y - box(f_place)[1]), "Bengaluru", font=f_place, fill=MUTED, anchor="ms")
+    spaced("Advocate", f_place, 2, MUTED)
     y += place_h + gap_title
 
     for i, line in enumerate(lines):
@@ -203,7 +192,7 @@ def update_article(path):
         ('property="og:title"', f'<meta property="og:title" content="{attr(title)}">'),
         ('property="og:description"', f'<meta property="og:description" content="{attr(description)}">'),
         ('property="og:url"', f'<meta property="og:url" content="{url}">'),
-        ('property="og:site_name"', '<meta property="og:site_name" content="APK Law">'),
+        ('property="og:site_name"', '<meta property="og:site_name" content="APK">'),
         ('property="og:image"', f'<meta property="og:image" content="{image}">'),
         ('property="og:image:width"', '<meta property="og:image:width" content="1200">'),
         ('property="og:image:height"', '<meta property="og:image:height" content="630">'),
@@ -225,10 +214,10 @@ def update_article(path):
             "url": url,
             "mainEntityOfPage": url,
             "image": image,
-            "author": {"@type": "Organization", "name": "APK Law, Advocates", "url": SITE + "/"},
-            "publisher": {"@type": "Organization", "name": "APK Law, Advocates", "url": SITE + "/",
+            "author": {"@type": "Person", "name": "Anirudh Prasanna Kumar", "url": SITE + "/"},
+            "publisher": {"@type": "Organization", "name": "APK", "url": SITE + "/",
                           "logo": {"@type": "ImageObject",
-                                   "url": SITE + "/assets/android-chrome-512x512.png"}},
+                                   "url": SITE + "/assets/icon-512.png"}},
         }
         missing.append('<script type="application/ld+json">\n'
                        + json.dumps(data, ensure_ascii=False, indent=2) + '\n</script>')
@@ -257,7 +246,7 @@ def update_article(path):
                    lambda m: 'href="/css/styles.css' + (version.group(1) or "") + '"', s)
 
     feed_link = ('<link rel="alternate" type="application/rss+xml" '
-                 'title="APK Law: Notes and Reflections" href="/feed.xml">')
+                 'title="APK: Notes and Reflections" href="/feed.xml">')
     if "application/rss+xml" not in s:
         s = s.replace('<link rel="canonical"', feed_link + '\n<link rel="canonical"', 1)
 
@@ -336,7 +325,7 @@ def write_feed():
     text = ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
             "  <channel>\n"
-            "    <title>APK Law, Advocates: Notes and Reflections</title>\n"
+            "    <title>APK: Notes and Reflections</title>\n"
             f"    <link>{SITE}/articles/</link>\n"
             "    <description>Analytical pieces, case comments, and short reflections on "
             "questions of law.</description>\n"
@@ -354,13 +343,13 @@ def write_feed():
 # ---------- Footer year ----------
 
 def update_footer_year():
-    """Keep "© YEAR APK Law, Advocates" in every page's footer at the current
+    """Keep "© YEAR APK" in every page's footer at the current
     year (India time). Runs with the article job and the monthly check."""
     from datetime import datetime, timedelta, timezone
     year = datetime.now(timezone(timedelta(hours=5, minutes=30))).year
     for path in sorted(glob.glob("*.html") + glob.glob("articles/*.html")):
         s = open(path, encoding="utf-8").read()
-        new = re.sub(r"© \d{4} APK Law, Advocates", f"© {year} APK Law, Advocates", s)
+        new = re.sub(r"© \d{4} APK\b", f"© {year} APK", s)
         if new != s:
             open(path, "w", encoding="utf-8").write(new)
             print(f"updated footer year in {path}")
