@@ -241,6 +241,21 @@ def check_noindex():
                 "kept out of search results")
 
 
+def check_font_preload():
+    """Each page fetches the fonts it opens with early, so text does not
+    appear in a stand-in font and then change."""
+    for page in sorted(glob.glob("*.html") + glob.glob("articles/*.html")):
+        names = ["EBGaramond-latin"]
+        if page != "articles/index.html":
+            names.append("EBGaramond-SemiBold-latin" if page.startswith("articles/")
+                         else "EBGaramond-Bold-latin")
+        s = read(page)
+        for name in names:
+            if (f'<link rel="preload" href="/assets/fonts/{name}.woff2" as="font" '
+                    'type="font/woff2" crossorigin>') not in s:
+                problem(f"{page}: does not preload the font {name}")
+
+
 def check_old_identity():
     """The site's identity changed in December 2026 (the owner's name in
     Garamond, no tree, no Playfair, "APK" rather than "APK Law"). Fail if any
@@ -292,6 +307,7 @@ def main():
     check_articles()
     check_links()
     check_noindex()
+    check_font_preload()
     check_old_identity()
     check_footer()
     if notes:

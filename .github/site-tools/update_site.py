@@ -245,6 +245,14 @@ def update_article(path):
         s = re.sub(r'(href="/?(?:\.\./)?css/styles\.css)(\?v=\d+)?"',
                    lambda m: 'href="/css/styles.css' + (version.group(1) or "") + '"', s)
 
+    # Fetch the fonts an article opens with early, so the text does not appear
+    # in a stand-in font first.
+    for name in ("EBGaramond-latin", "EBGaramond-SemiBold-latin"):
+        if f'rel="preload" href="/assets/fonts/{name}.woff2"' not in s:
+            s = s.replace('<link rel="stylesheet"',
+                          f'<link rel="preload" href="/assets/fonts/{name}.woff2" as="font" '
+                          'type="font/woff2" crossorigin>\n<link rel="stylesheet"', 1)
+
     feed_link = ('<link rel="alternate" type="application/rss+xml" '
                  'title="APK: Notes and Reflections" href="/feed.xml">')
     if "application/rss+xml" not in s:

@@ -76,6 +76,8 @@ Use this skeleton. Copy the stylesheet version (`?v=N`) from `index.html`.
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
 
+<link rel="preload" href="/assets/fonts/EBGaramond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/EBGaramond-SemiBold-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/styles.css?v=N">
 
 </head>
@@ -258,6 +260,12 @@ not installed, follow the README's one-time setup; don't skip the check.
   (`.github/site-tools/fonts/`). The owner considered Perpetua and Playfair
   Display and chose Garamond alone, so everyone sees the same and no licence
   is needed. Add no other fonts.
+- **No font flash.** The owner noticed text appearing in a stand-in font for a
+  split second. Every page preloads the fonts it opens with, just before the
+  stylesheet link (regular everywhere; Bold on the home and 404 pages;
+  SemiBold on articles), and the fonts use `font-display: block`, not
+  `swap`. `update_site.py` adds the preloads to new articles and
+  `check_site.py` fails if one is missing.
 - **Stylesheet version.** Every page links `css/styles.css?v=N`. After any
   change to `css/styles.css`, raise N by one on all pages (home, 404, archive and
   every article), so visitors' browsers fetch the new file. The automatic job
